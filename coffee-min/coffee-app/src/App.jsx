@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import i18n from "./i18n.js";
 
 function App() {
@@ -10,6 +10,26 @@ function App() {
   const changeLang = (newLang) => {
     i18n.changeLanguage(newLang);
     setLang(newLang);
+  };
+
+  useEffect(() => {
+    const saved = localStorage.getItem("coffee-note");
+    if (saved) {
+      const data = JSON.parse(saved);
+      setCountry(data.country || "");
+      setVariety(data.variety || "");
+      setDripper(data.dripper || "");
+    }
+  }, []);
+
+  const handleSave = () => {
+    const data = {
+      country,
+      variety,
+      dripper,
+    };
+    localStorage.setItem("coffee-note", JSON.stringify(data));
+    alert(i18n.t("savedMessage"));
   };
 
   return (
@@ -74,6 +94,10 @@ function App() {
             }}
           />
         </div>
+      </div>
+
+      <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
+        <button onClick={handleSave}>{i18n.t("save")}</button>
       </div>
 
       <div

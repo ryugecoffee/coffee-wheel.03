@@ -13,6 +13,8 @@ i18n.init({
         varietyPlaceholder: "例: Geisha",
         dripperPlaceholder: "例: V60",
         preview: "プレビュー",
+        save: "保存",
+        savedMessage: "保存しました",
       },
     },
     en: {
@@ -26,6 +28,8 @@ i18n.init({
         varietyPlaceholder: "e.g. Geisha",
         dripperPlaceholder: "e.g. V60",
         preview: "Preview",
+        save: "Save",
+        savedMessage: "Saved",
       },
     },
     es: {
@@ -39,6 +43,8 @@ i18n.init({
         varietyPlaceholder: "ej. Geisha",
         dripperPlaceholder: "ej. V60",
         preview: "Vista previa",
+        save: "Guardar",
+        savedMessage: "Guardado",
       },
     },
   },
